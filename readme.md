@@ -19,17 +19,18 @@ pip install -r requirements.txt
 - 将 `Trace_10_Best.pt` 放入 `Loc/pretrained/Trace_10_Best.pt`
 - 将 `loc_dpm_10.zip` 解压至 `Loc/results/loc_dpm_10/`
 
-## 数据集目录
+## 数据集
 
-两阶段共用 700 城市划分（`split_seed=2026`，train/val/test = 500/100/100）。[请补充数据集来源说明]
+本项目使用公开数据集 **RadioMapSeer**（2D DPM 路径损耗仿真，256×256 像素，分辨率 1 m/pixel，每张城市地图含 80 个发射源），来自论文 *Dataset of Pathloss and ToA Radio Maps With Localization Application*（Çağkan Yapar et al., arXiv:2212.11777），原始数据可从 [IEEE Dataport](https://www.google.com/search?q=https%3A%2F%2Fieee-dataport.org%2Fdocuments%2Fdataset-pathloss-and-toa-radio-maps-localization-application)（DOI: `10.21227/0gtx-6v30`）获取。
 
-- **一阶段（`Trace/data/`）**：需包含 `DPM/`、`buildings/`（或 `build/`）、`direction/`、`los_masks/`。
-- **二阶段（`Loc/dataset/`）**：需包含 `DPM/`、`buildings/`（或 `build/`）、`antenna/`。
+两阶段共用前 700 张城市地图划分（`split_seed=2026`，train/val/test = 500/100/100）：
+- **一阶段（`Trace/data/`）**：需包含 `DPM/`、`buildings/`、`direction/`、`los_masks/`。
+- **二阶段（`Loc/dataset/`）**：需包含 `DPM/`、`buildings/`、`antenna/`。
 
 ## 测试（使用 10 点预训练权重）
 
 ```bash
-# 一阶段测试（加 --visualize 0 可跳过绘图，无需安装 matplotlib）
+# 一阶段测试
 cd Trace
 python test.py --checkpoint ../Loc/pretrained/Trace_10_Best.pt --data-root ./data --visualize 0
 
@@ -45,7 +46,9 @@ python test.py --run-dir results/loc_dpm_10 --stage1-checkpoint pretrained/Trace
 cd Trace
 python train.py --config configs/default.json --sample-num 10
 
-# 二阶段训练（先将一阶段最佳权重放至 Loc/pretrained/Trace_10_Best.pt）
+# 二阶段训练
 cd ../Loc
 python train.py --stage1-checkpoint pretrained/Trace_10_Best.pt --data ./dataset
 ```
+
+本项目采用 [MIT License](https://www.google.com/search?q=LICENSE) 开源。
